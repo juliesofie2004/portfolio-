@@ -21,7 +21,8 @@
 
 /* Original positions and crops from the 402 px Figma frames. */
 * { box-sizing: border-box; }
-html { background: #f5f1eb; }
+:root { --page-background: #f5f1eb; }
+html { background: var(--page-background); }
 body { margin: 0; }
 .mobile-frame {
     position: relative;
@@ -29,7 +30,7 @@ body { margin: 0; }
     height: var(--frame-height);
     margin-inline: auto;
     overflow: hidden;
-    background: #f5f1eb;
+    background: var(--page-background);
     zoom: var(--mobile-scale, 1);
 }
 .mobile-frame main { width: 100%; height: 100%; }
@@ -65,6 +66,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid #5a4f4f; outline-offs
     pointer-events: auto;
 }
 
+.project-link {
+    position: absolute;
+    z-index: 1;
+    left: calc(25% + 12.5px);
+    display: grid;
+    place-items: center;
+    width: 177px;
+    height: 32px;
+    background-color: #5a4f4f;
+    color: white;
+    font: 14px "Libertinus Serif Display", Georgia, serif;
+    text-decoration: none;
+}
+
+.project-link:is(:hover, :focus-visible) {
+    background-color: #786465;
+}
+
 .site-menu a:active {
     box-shadow: inset 0 0 0 20px rgb(179 167 162 / 20%);
 }
@@ -87,7 +106,7 @@ main:has(> .layer-169:is(:hover, :focus-visible)) > .layer-123 {
 }
 
 .layer-1 {
-    background-color: #f5f1eb;
+    background-color: var(--page-background);
     position: relative;
     width: 100%;
     height: 100%;
@@ -774,7 +793,7 @@ main:has(> .layer-169:is(:hover, :focus-visible)) > .layer-123 {
 
 .layer-76 {
     position: absolute;
-    background-color: #f5f1eb;
+    background-color: var(--page-background);
     inset: 0;
 }
 
@@ -2007,44 +2026,7 @@ main:has(> .layer-169:is(:hover, :focus-visible)) > .layer-123 {
 }
 
 .layer-194 {
-    position: absolute;
-    background-color: #5a4f4f;
-    height: 25px;
-    left: calc(25% + 12.5px);
     top: 1794px;
-    width: 177px;
-}
-
-.layer-195 {
-    word-break: break-word;
-    position: absolute;
-    z-index: 1;
-    font-family: "Libertinus Serif Display", Georgia, serif;
-    line-height: 0;
-    left: calc(25% + 28.5px);
-    font-style: normal;
-    font-size: 10px;
-    color: white;
-    top: 1801px;
-    white-space: nowrap;
-}
-
-.layer-196 {
-    text-decoration-skip-ink: none;
-    text-underline-position: from-font;
-    cursor: pointer;
-    text-decoration-thickness: from-font;
-    text-decoration-style: solid;
-    line-height: normal;
-    text-decoration-line: underline;
-}
-
-.layer-197 {
-    text-decoration-skip-ink: none;
-    text-underline-position: from-font;
-    text-decoration-thickness: from-font;
-    text-decoration-style: solid;
-    text-decoration-line: underline;
 }
 
 .layer-198 {
@@ -2769,19 +2751,7 @@ main:has(> .layer-169:is(:hover, :focus-visible)) > .layer-123 {
 }
 
 .layer-266 {
-    position: absolute;
-    z-index: 1;
-    background-color: #5a4f4f;
-    display: grid;
-    place-items: center;
-    font: 14px "Libertinus Serif Display", Georgia, serif;
-    color: white;
-    text-decoration: none;
-    cursor: pointer;
-    height: 32px;
-    left: calc(25% + 12.5px);
     top: 1575px;
-    width: 177px;
 }
 
 .layer-267 {
