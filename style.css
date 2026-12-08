@@ -53,8 +53,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid #5a4f4f; outline-offs
 .menu-toggle span { top: 20.5px; left: 4.5px; }
 .menu-toggle span::before { top: -6px; content: ""; }
 .menu-toggle span::after { top: 6px; content: ""; }
-.site-menu { position: absolute; z-index: 1; top: 38px; right: 15px; width: 170px; height: 328px; }
+.site-menu { position: absolute; z-index: 2; top: 38px; right: 15px; width: 170px; height: 328px; }
 .site-menu .menu-current-background { background-color: #5a4f4f; }
+
+.footer-email-links {
+    z-index: 1;
+    pointer-events: none;
+}
+
+.footer-email-links a {
+    pointer-events: auto;
+}
 
 .site-menu a:active {
     box-shadow: inset 0 0 0 20px rgb(179 167 162 / 20%);
@@ -2009,6 +2018,7 @@ main:has(> .layer-169:is(:hover, :focus-visible)) > .layer-123 {
 .layer-195 {
     word-break: break-word;
     position: absolute;
+    z-index: 1;
     font-family: "Libertinus Serif Display", Georgia, serif;
     line-height: 0;
     left: calc(25% + 28.5px);
@@ -2760,8 +2770,13 @@ main:has(> .layer-169:is(:hover, :focus-visible)) > .layer-123 {
 
 .layer-266 {
     position: absolute;
+    z-index: 1;
     background-color: #5a4f4f;
-    display: block;
+    display: grid;
+    place-items: center;
+    font: 14px "Libertinus Serif Display", Georgia, serif;
+    color: white;
+    text-decoration: none;
     cursor: pointer;
     height: 32px;
     left: calc(25% + 12.5px);
