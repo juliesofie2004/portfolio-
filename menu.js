@@ -1,11 +1,13 @@
 const frame = document.querySelector('.mobile-frame');
+const desktopFrame = document.querySelector('.desktop-frame');
 const menu = document.querySelector('#mobilmenu');
 const opener = document.querySelector('[data-menu-open]');
 const closer = menu.querySelector('[data-menu-close]');
 
-function fitMobileFrame() {
-    const scale = Math.min(1, document.documentElement.clientWidth / 402);
-    frame.style.setProperty('--mobile-scale', scale);
+function fitFrames() {
+    const width = document.documentElement.clientWidth;
+    frame.style.setProperty('--mobile-scale', Math.min(1.25, width / 402));
+    desktopFrame.style.setProperty('--desktop-scale', Math.min(1, width / 1512));
 }
 
 function setMenuOpen(open) {
@@ -14,13 +16,47 @@ function setMenuOpen(open) {
     (open ? closer : opener).focus();
 }
 
-fitMobileFrame();
-window.addEventListener('resize', fitMobileFrame);
+fitFrames();
+window.addEventListener('resize', fitFrames);
 opener.addEventListener('click', () => setMenuOpen(true));
 closer.addEventListener('click', () => setMenuOpen(false));
 
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !menu.hidden) {
         setMenuOpen(false);
+    }
+});
+
+const desktopNavigation = desktopFrame.querySelector('.desktop-navigation');
+let openDropdownButton;
+
+function closeDesktopDropdown() {
+    if (!openDropdownButton) return;
+    document.getElementById(openDropdownButton.getAttribute('aria-controls')).hidden = true;
+    openDropdownButton.setAttribute('aria-expanded', 'false');
+    openDropdownButton = undefined;
+}
+
+desktopNavigation.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-desktop-toggle]');
+    if (!button) return;
+
+    const wasOpen = button === openDropdownButton;
+    closeDesktopDropdown();
+    if (wasOpen) return;
+
+    document.getElementById(button.getAttribute('aria-controls')).hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    openDropdownButton = button;
+});
+
+document.addEventListener('click', (event) => {
+    if (!desktopNavigation.contains(event.target)) closeDesktopDropdown();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && openDropdownButton) {
+        openDropdownButton.focus();
+        closeDesktopDropdown();
     }
 });

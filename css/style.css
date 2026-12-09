@@ -1,20 +1,20 @@
 @font-face {
     font-family: "Libertinus Serif Display";
-    src: url("fonts/libertinus-serif-display.woff2") format("woff2");
+    src: url("../fonts/libertinus-serif-display.woff2") format("woff2");
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
     font-family: "Imbue";
-    src: url("fonts/imbue-extrabold.woff2") format("woff2");
+    src: url("../fonts/imbue-extrabold.woff2") format("woff2");
     font-weight: 800;
     font-display: swap;
 }
 
 @font-face {
     font-family: "Inter";
-    src: url("fonts/inter.woff2") format("woff2");
+    src: url("../fonts/inter.woff2") format("woff2");
     font-weight: 400;
     font-display: swap;
 }
@@ -34,6 +34,13 @@ body { margin: 0; }
     zoom: var(--mobile-scale, 1);
 }
 .mobile-frame main { width: 100%; height: 100%; }
+.desktop-frame { display: none; }
+
+@media (min-width: 960px) {
+    .mobile-frame { display: none; }
+    .desktop-frame { display: block; }
+}
+
 img { display: block; vertical-align: middle; border-radius: 0; }
 p, h1 { margin: 0; }
 h1 { font-weight: inherit; }
@@ -57,12 +64,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #5a4f4f; outline-offs
 .site-menu { position: absolute; z-index: 2; top: 38px; right: 15px; width: 170px; height: 328px; }
 .site-menu .menu-current-background { background-color: #5a4f4f; }
 
-.footer-email-links {
+.footer-email-links,
+.contact-links {
     z-index: 1;
     pointer-events: none;
 }
 
-.footer-email-links a {
+.footer-email-links a,
+.contact-links a {
     pointer-events: auto;
 }
 
